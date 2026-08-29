@@ -7,6 +7,8 @@ export default {
   theme: {
     extend: {
       fontFamily: {
+        cinzel: ['Cinzel', 'serif'],
+        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
         kanit: ['Kanit', 'sans-serif'],
       },
     },

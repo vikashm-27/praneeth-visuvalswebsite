@@ -11,8 +11,22 @@ interface FadeInProps {
   as?: keyof HTMLElementTagNameMap
 }
 
+const motionMap: Record<string, any> = {
+  div: motion.div,
+  section: motion.section,
+  article: motion.article,
+  span: motion.span,
+  p: motion.p,
+  h1: motion.h1,
+  h2: motion.h2,
+  h3: motion.h3,
+  h4: motion.h4,
+  ul: motion.ul,
+  li: motion.li,
+}
+
 const FadeIn = ({ children, delay = 0, duration = 0.7, x = 0, y = 30, className = '', as = 'div' }: FadeInProps) => {
-  const MotionComponent = motion.create(as as any)
+  const MotionComponent = motionMap[as] || motion.div
   
   return (
     <MotionComponent

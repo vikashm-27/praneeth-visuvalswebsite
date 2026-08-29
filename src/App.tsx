@@ -14,7 +14,7 @@ import Footer from './components/sections/Footer'
 function App() {
   return (
     <ThemeProvider>
-      <div style={{ overflowX: 'clip' }} className="font-kanit relative min-h-screen transition-colors duration-500">
+      <div style={{ overflowX: 'clip' }} className="font-sans text-[var(--text-light)] relative min-h-screen transition-colors duration-500">
         <Navbar />
         <HeroSection />
         <MetricsSection />

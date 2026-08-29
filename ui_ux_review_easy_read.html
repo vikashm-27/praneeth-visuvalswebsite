@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Praneeth Visuals — UI/UX & Frontend Design Audit</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 14mm 16mm 14mm 16mm;
+      @bottom-right {
+        content: "Page " counter(page) " of " counter(pages);
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-size: 8pt;
+        color: #9ca3af;
+      }
+      @bottom-left {
+        content: "Praneeth Visuals • UI/UX Design Audit & Architecture Blueprint";
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-size: 8pt;
+        color: #9ca3af;
+      }
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      color: #1f2937;
+      background-color: #ffffff;
+      line-height: 1.65;
+      font-size: 9.5pt;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .page-break {
+      page-break-before: always;
+    }
+
+    .no-break {
+      page-break-inside: avoid;
+    }
+
+    /* Executive Hero Header Banner */
+    .header-banner {
+      background: linear-gradient(135deg, #140806 0%, #1e0c09 50%, #2a110d 100%);
+      color: #ffffff;
+      padding: 24px 26px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      border: 1px solid rgba(212, 142, 124, 0.35);
+      position: relative;
+    }
+
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(226, 169, 149, 0.18);
+      border: 1px solid rgba(226, 169, 149, 0.4);
+      color: #E2A995;
+      font-size: 7.5pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      padding: 3px 12px;
+      border-radius: 20px;
+      margin-bottom: 10px;
+    }
+
+    .doc-title {
+      font-family: 'Cinzel', serif;
+      font-size: 20pt;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      line-height: 1.15;
+      color: #FFFFFF;
+      margin-bottom: 6px;
+    }
+
+    .doc-subtitle {
+      color: #E6DDD9;
+      font-size: 9.5pt;
+      font-weight: 400;
+      line-height: 1.45;
+      max-width: 680px;
+    }
+
+    .meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 8pt;
+      color: #D7C7C2;
+    }
+
+    .meta-item strong {
+      color: #E2A995;
+    }
+
+    /* Headings */
+    h2 {
+      font-family: 'Cinzel', serif;
+      font-size: 12pt;
+      font-weight: 800;
+      color: #140806;
+      border-bottom: 2px solid #E2A995;
+      padding-bottom: 4px;
+      margin-top: 18px;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    h3 {
+      font-size: 10pt;
+      font-weight: 700;
+      color: #1c0b08;
+      margin-top: 10px;
+      margin-bottom: 4px;
+    }
+
+    p {
+      margin-bottom: 8px;
+      color: #374151;
+    }
+
+    /* Scorecard Table */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 6px;
+      margin-bottom: 14px;
+      font-size: 8.5pt;
+    }
+
+    th, td {
+      padding: 7px 10px;
+      text-align: left;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    th {
+      background-color: #180a08;
+      color: #ffffff;
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 7.5pt;
+      letter-spacing: 0.08em;
+    }
+
+    tr:nth-child(even) {
+      background-color: #f9fafb;
+    }
+
+    .score-badge {
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 7.5pt;
+      display: inline-block;
+    }
+
+    .score-high {
+      background-color: #ecfdf5;
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+    }
+
+    .score-med {
+      background-color: #fffbeb;
+      color: #92400e;
+      border: 1px solid #fde68a;
+    }
+
+    .score-low {
+      background-color: #fef2f2;
+      color: #991b1b;
+      border: 1px solid #fecaca;
+    }
+
+    /* Severity Tags */
+    .sev-tag {
+      font-size: 7pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 2px 7px;
+      border-radius: 4px;
+      display: inline-block;
+    }
+
+    .sev-critical {
+      background-color: #dc2626;
+      color: #ffffff;
+    }
+
+    .sev-high {
+      background-color: #d97706;
+      color: #ffffff;
+    }
+
+    .sev-med {
+      background-color: #4b5563;
+      color: #ffffff;
+    }
+
+    /* Audit Cards */
+    .card-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .audit-card {
+      background: #fafaf9;
+      border: 1px solid #e7e5e4;
+      border-left: 4px solid #1c0b08;
+      border-radius: 6px;
+      padding: 10px 12px;
+      font-size: 8.5pt;
+    }
+
+    .audit-card.critical {
+      border-left-color: #dc2626;
+      background: #fff5f5;
+    }
+
+    .audit-card.high {
+      border-left-color: #d97706;
+      background: #fffdf5;
+    }
+
+    .audit-card.medium {
+      border-left-color: #4b5563;
+    }
+
+    .audit-card-title {
+      font-weight: 700;
+      color: #111827;
+      font-size: 9pt;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .audit-location {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 7pt;
+      color: #4b5563;
+      background: #e5e7eb;
+      padding: 1px 5px;
+      border-radius: 3px;
+      margin-bottom: 5px;
+      display: inline-block;
+    }
+
+    /* Code Box */
+    pre, code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 7.5pt;
+    }
+
+    pre {
+      background: #140806;
+      color: #f5ebe7;
+      padding: 10px 12px;
+      border-radius: 6px;
+      margin: 8px 0 10px 0;
+      border: 1px solid #2d130e;
+    }
+
+    .token-kw { color: #E2A995; font-weight: bold; }
+    .token-var { color: #86EFAC; }
+    .token-str { color: #FDE047; }
+
+    /* Alert Boxes */
+    .alert-box {
+      padding: 9px 12px;
+      border-radius: 6px;
+      margin: 8px 0;
+      font-size: 8.5pt;
+    }
+
+    .alert-important {
+      background: #fff7ed;
+      border-left: 4px solid #ea580c;
+      color: #9a3412;
+    }
+
+    .alert-tip {
+      background: #ecfdf5;
+      border-left: 4px solid #10b981;
+      color: #065f46;
+    }
+
+    /* Before / After Table */
+    .matrix-table th {
+      background-color: #180a08;
+    }
+
+    .matrix-table td {
+      vertical-align: top;
+      font-size: 8.2pt;
+    }
+
+    .before-pill {
+      color: #b91c1c;
+      font-weight: 700;
+      font-size: 7pt;
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .after-pill {
+      color: #15803d;
+      font-weight: 700;
+      font-size: 7pt;
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    /* Roadmap Phased Boxes */
+    .roadmap-container {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .roadmap-box {
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 6px;
+      padding: 8px 12px;
+    }
+
+    .roadmap-box.must {
+      border-left: 4px solid #ef4444;
+      background: #fffafa;
+    }
+
+    .roadmap-box.should {
+      border-left: 4px solid #f59e0b;
+      background: #fffdf5;
+    }
+
+    .roadmap-box.nice {
+      border-left: 4px solid #10b981;
+      background: #f7fdfa;
+    }
+
+    .roadmap-title {
+      font-weight: 700;
+      font-size: 8.5pt;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .roadmap-list {
+      margin-left: 18px;
+      font-size: 8.2pt;
+      color: #374151;
+      line-height: 1.5;
+    }
+
+    /* Principles 2-Column Grid */
+    .principles-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .principle-card {
+      background: #fafaf9;
+      border: 1px solid #e7e5e4;
+      border-radius: 6px;
+      padding: 8px 10px;
+      font-size: 8pt;
+    }
+
+    .principle-card strong {
+      color: #140806;
+      font-size: 8.5pt;
+      display: block;
+      margin-bottom: 2px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PAGE 1 -->
+  <!-- Header Banner -->
+  <div class="header-banner">
+    <div class="badge-pill">UX/UI & Frontend Engineering Review</div>
+    <div class="doc-title">PRANEETH VISUALS</div>
+    <div class="doc-subtitle">Cinematic Portfolio & Production Atelier — Full UI/UX Audit, Design System Architecture, and Step-by-Step Enhancement Blueprint</div>
+    <div class="meta-bar">
+      <div class="meta-item"><strong>Overall Score:</strong> 7.6 / 10</div>
+      <div class="meta-item"><strong>Target Scope:</strong> All Components & Sections</div>
+      <div class="meta-item"><strong>Standard:</strong> Modern Atelier Frontend Standards</div>
+      <div class="meta-item"><strong>Date:</strong> August 2026</div>
+    </div>
+  </div>
+
+  <!-- Scorecard -->
+  <div class="no-break">
+    <h2>1. Executive Summary & Category Scorecard</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 25%;">Evaluation Dimension</th>
+          <th style="width: 14%;">Score</th>
+          <th style="width: 15%;">Status</th>
+          <th style="width: 46%;">Assessment & Key Focus</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Visual Aesthetics & Mood</strong></td>
+          <td><strong>8.5 / 10</strong></td>
+          <td><span class="score-badge score-high">Strong</span></td>
+          <td>Warm espresso/rose-gold dark foundation sets an authentic luxury tone.</td>
+        </tr>
+        <tr>
+          <td><strong>Layout & Spacing Composition</strong></td>
+          <td><strong>7.8 / 10</strong></td>
+          <td><span class="score-badge score-high">Good</span></td>
+          <td>Pinned GSAP stack, ambient glows, and floating studio notes provide depth.</td>
+        </tr>
+        <tr>
+          <td><strong>Design Tokens & Theming</strong></td>
+          <td><strong>4.2 / 10</strong></td>
+          <td><span class="score-badge score-low">Critical</span></td>
+          <td>Hardcoded hex colors throughout JSX completely break the 5-theme switcher.</td>
+        </tr>
+        <tr>
+          <td><strong>Typography & Hierarchy</strong></td>
+          <td><strong>6.5 / 10</strong></td>
+          <td><span class="score-badge score-med">Needs Work</span></td>
+          <td>Single font (<code>Kanit</code>) used for all headings, body text, inputs, and badges.</td>
+        </tr>
+        <tr>
+          <td><strong>Conversion & Booking Usability</strong></td>
+          <td><strong>7.0 / 10</strong></td>
+          <td><span class="score-badge score-med">Moderate</span></td>
+          <td>Direct WhatsApp redirect triggered via <code>window.open</code> without date qualifiers.</td>
+        </tr>
+        <tr>
+          <td><strong>Accessibility & WCAG Contrast</strong></td>
+          <td><strong>6.2 / 10</strong></td>
+          <td><span class="score-badge score-med">Needs Work</span></td>
+          <td>Input placeholders fail contrast (<code>opacity /35</code>); missing label <code>id</code>s.</td>
+        </tr>
+        <tr>
+          <td><strong>Mobile Viewport Polish</strong></td>
+          <td><strong>6.8 / 10</strong></td>
+          <td><span class="score-badge score-med">Moderate</span></td>
+          <td>Theme Switcher and WhatsApp button collide in mobile bottom corners.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Strong Parts -->
+  <div class="no-break">
+    <h2>2. Key Foundational Strengths</h2>
+    <div class="card-grid">
+      <div class="audit-card">
+        <div class="audit-card-title">✦ Atmospheric Cinematic Scrim</div>
+        <p>Hero section utilizes an intentional multi-stop gradient layer over looping video footage, preserving typography contrast without losing cinematic motion.</p>
+      </div>
+      <div class="audit-card">
+        <div class="audit-card-title">✦ Pinned GSAP Stacking Flow</div>
+        <p>Portfolio section uses sticky scroll pinning with slight rotation scrubs (<code>-4° to +4°</code>), creating a tactile, high-production browsing rhythm.</p>
+      </div>
+      <div class="audit-card">
+        <div class="audit-card-title">✦ Adaptive Video Performance</div>
+        <p>IntersectionObservers pause background video playback when out of view, preserving system memory and GPU cycles on mobile.</p>
+      </div>
+      <div class="audit-card">
+        <div class="audit-card-title">✦ Pill Navbar Micro-Animations</div>
+        <p>Framer Motion layout transitions on desktop nav link hovering provide smooth, fluid feedback without layout jitter.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE BREAK -->
+  <div class="page-break"></div>
+
+  <!-- PAGE 2: Problems & Solutions -->
+  <h2>3. Problem Areas & Root Cause Audit</h2>
+  
+  <div class="card-grid">
+    
+    <div class="audit-card critical no-break">
+      <div class="audit-card-title">
+        <span>Theme Switcher Disconnect</span>
+        <span class="sev-tag sev-critical">🔴 Critical</span>
+      </div>
+      <div class="audit-location">index.css • All Section Components</div>
+      <p><strong>Issue:</strong> 5 themes are configured in <code>index.css</code> (Atelier, Imperial Gold, Midnight Cinema, Emerald Reserve, Haute Mono), but components hardcode classes like <code>bg-[#160806]</code> and <code>border-[#D48E7C]/25</code>.</p>
+      <p><strong>Impact:</strong> Switching palettes leaves cards, borders, and text locked to brown/rose, causing jarring color clashes.</p>
+    </div>
+
+    <div class="audit-card high no-break">
+      <div class="audit-card-title">
+        <span>Typographic Monoculture</span>
+        <span class="sev-tag sev-high">🟠 High</span>
+      </div>
+      <div class="audit-location">index.html • tailwind.config.js</div>
+      <p><strong>Issue:</strong> Single sans-serif font (<code>Kanit</code>) applied to display titles, body text, form controls, and metadata.</p>
+      <p><strong>Impact:</strong> Lacks editorial luxury pairing (e.g., <em>Cinzel</em> / <em>Cormorant Garamond</em> + <em>Plus Jakarta Sans</em>) and causes reading fatigue on longer copy.</p>
+    </div>
+
+    <div class="audit-card high no-break">
+      <div class="audit-card-title">
+        <span>Booking & WhatsApp UX Friction</span>
+        <span class="sev-tag sev-high">🟠 High</span>
+      </div>
+      <div class="audit-location">ContactFormSection.tsx</div>
+      <p><strong>Issue:</strong> Form triggers raw <code>window.open</code> without popup blocker protection; missing shoot date/timeline and venue fields; inputs lack semantic <code>id</code> / <code>htmlFor</code> bindings.</p>
+      <p><strong>Impact:</strong> Dropped mobile leads and missed qualification criteria.</p>
+    </div>
+
+    <div class="audit-card high no-break">
+      <div class="audit-card-title">
+        <span>Mobile Floating UI Clutter</span>
+        <span class="sev-tag sev-high">🟠 High</span>
+      </div>
+      <div class="audit-location">Navbar.tsx • Footer.tsx • ThemeSwitcher.tsx</div>
+      <p><strong>Issue:</strong> Bottom-left theme selector (<code>z-[130]</code>) and bottom-right WhatsApp button (<code>z-[120]</code>) crowd viewports under 400px.</p>
+      <p><strong>Impact:</strong> Obscures submit buttons, footer text, and card metadata.</p>
+    </div>
+
+    <div class="audit-card medium no-break">
+      <div class="audit-card-title">
+        <span>Portfolio Arrow CTA Mismatch</span>
+        <span class="sev-tag sev-med">🟡 Medium</span>
+      </div>
+      <div class="audit-location">ProjectsSection.tsx</div>
+      <p><strong>Issue:</strong> Top-right card arrow links to <code>#contact</code> instead of opening project stills/video lightbox; descriptions clamped to 2 lines with no expansion.</p>
+      <p><strong>Impact:</strong> Frustrates users expecting to inspect high-definition work.</p>
+    </div>
+
+    <div class="audit-card medium no-break">
+      <div class="audit-card-title">
+        <span>Marquee Media Redundancy</span>
+        <span class="sev-tag sev-med">🟡 Medium</span>
+      </div>
+      <div class="audit-location">MarqueeSection.tsx</div>
+      <p><strong>Issue:</strong> 42 parallel image DOM elements loaded from uncompressed remote URLs without responsive sizes or WebP fallback.</p>
+      <p><strong>Impact:</strong> Unnecessary mobile bandwidth usage and layout shift risks.</p>
+    </div>
+
+  </div>
+
+  <!-- Tokenized Architecture Plan -->
+  <div class="no-break">
+    <h2>4. Design Token Refactoring Blueprint</h2>
+    <div class="alert-box alert-important">
+      <strong>Core Engineering Rule:</strong> Replace all hardcoded hex strings in JSX with semantic CSS variables defined in <code>index.css</code>.
+    </div>
+
+    <pre><code><span class="token-kw">/* Replace Hardcoded Classes Across Components: */</span>
+<span class="token-str">bg-[#0A0403]</span>           &rarr;  <span class="token-var">bg-[var(--bg-base)]</span>
+<span class="token-str">bg-[#160806]</span>           &rarr;  <span class="token-var">bg-[var(--bg-card)]</span>
+<span class="token-str">bg-[#25100C]</span>           &rarr;  <span class="token-var">bg-[var(--bg-card-elevated)]</span>
+<span class="token-str">border-[#D48E7C]/25</span>    &rarr;  <span class="token-var">border-[var(--accent-border)]</span>
+<span class="token-str">text-[#E2A995]</span>         &rarr;  <span class="token-var">text-[var(--accent-primary)]</span>
+<span class="token-str">text-[#CBBBB6]</span>         &rarr;  <span class="token-var">text-[var(--text-muted)]</span></code></pre>
+  </div>
+
+  <!-- PAGE BREAK -->
+  <div class="page-break"></div>
+
+  <!-- PAGE 3: Before vs After Matrix -->
+  <h2>5. Before &rarr; After Transformation Matrix</h2>
+  
+  <table class="matrix-table no-break">
+    <thead>
+      <tr>
+        <th style="width: 17%;">Area / Feature</th>
+        <th style="width: 39%;">Current Implementation (Before)</th>
+        <th style="width: 44%;">Recommended Strategy (After)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Theming Engine</strong></td>
+        <td><span class="before-pill">Before</span> Hardcoded <code>#160806</code> and <code>#D48E7C</code> in JSX; theme switcher only modifies root body background.</td>
+        <td><span class="after-pill">After</span> All card backgrounds, glow layers, borders, and badges bound to CSS variables. All 5 luxury themes operate seamlessly.</td>
+      </tr>
+      <tr>
+        <td><strong>Typography Hierarchy</strong></td>
+        <td><span class="before-pill">Before</span> <code>Kanit</code> used for everything: headers, body paragraphs, form inputs, and tags.</td>
+        <td><span class="after-pill">After</span> <strong>Headings:</strong> <em>Cinzel</em> / <em>Kanit Display</em>.<br><strong>Body & UI:</strong> <em>Plus Jakarta Sans</em> / <em>Inter</em> with generous line-height.</td>
+      </tr>
+      <tr>
+        <td><strong>Portfolio Project Cards</strong></td>
+        <td><span class="before-pill">Before</span> Card arrow jumps down to <code>#contact</code>. Descriptions clamped to 2 lines.</td>
+        <td><span class="after-pill">After</span> Clicking opens a <strong>Full-Screen Cinematic Lightbox</strong> with 4K video reel, photo grid, and gear kit specifications.</td>
+      </tr>
+      <tr>
+        <td><strong>Services Section</strong></td>
+        <td><span class="before-pill">Before</span> Static stacked rows with standard text list and basic background highlight.</td>
+        <td><span class="after-pill">After</span> <strong>Cursor-Following Hover Previews:</strong> Hovering each service reveals a floating video reel thumbnail near the cursor.</td>
+      </tr>
+      <tr>
+        <td><strong>Mobile Floating UI</strong></td>
+        <td><span class="before-pill">Before</span> 2 separate buttons (Theme Switcher on left, WhatsApp on right) crowding mobile viewports.</td>
+        <td><span class="after-pill">After</span> Theme selector moved into mobile drawer; single unified glassmorphic action pill on bottom-right.</td>
+      </tr>
+      <tr>
+        <td><strong>Lead Intake Form</strong></td>
+        <td><span class="before-pill">Before</span> Raw <code>window.open</code> redirect; no timeline/venue fields; low-contrast placeholders.</td>
+        <td><span class="after-pill">After</span> Accessible validated form with timeline selector, WCAG AA contrast, and a fallback "Copy Brief" modal.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- PAGE BREAK -->
+  <div class="page-break"></div>
+
+  <!-- PAGE 4: Roadmap & Design Principles -->
+  <h2>6. Prioritized Implementation Roadmap</h2>
+  
+  <div class="roadmap-container no-break">
+    
+    <div class="roadmap-box must">
+      <div class="roadmap-title" style="color: #b91c1c;">
+        <span>🔴 Phase 1: Must Fix (Immediate Stability & Theming)</span>
+      </div>
+      <ul class="roadmap-list">
+        <li><strong>Bind all styles to CSS Variables:</strong> Replace hardcoded hex codes with semantic theme tokens in <code>src/index.css</code> so the theme switcher transforms the entire site.</li>
+        <li><strong>Fix Mobile Floating Clutter:</strong> Consolidate floating buttons for screens under 640px to prevent overlapping content.</li>
+        <li><strong>Form Accessibility & Popup Protection:</strong> Add input <code>id</code> / <code>htmlFor</code> bindings, raise placeholder contrast, and provide a 1-click fallback modal.</li>
+      </ul>
+    </div>
+
+    <div class="roadmap-box should">
+      <div class="roadmap-title" style="color: #b45309;">
+        <span>🟠 Phase 2: Should Improve (Design Excellence & Conversion)</span>
+      </div>
+      <ul class="roadmap-list">
+        <li><strong>Dual Typography Pairing:</strong> Integrate <em>Cinzel</em> (or <em>Cormorant Garamond</em>) for luxury headings and <em>Plus Jakarta Sans</em> for readable body copy.</li>
+        <li><strong>Project Lightbox Modals:</strong> Allow visitors to open high-definition video embeds and full photo galleries directly from portfolio cards.</li>
+        <li><strong>Optimize Marquee Images:</strong> Convert repeated image assets to responsive, lazy-loaded WebP formats.</li>
+      </ul>
+    </div>
+
+    <div class="roadmap-box nice">
+      <div class="roadmap-title" style="color: #047857;">
+        <span>🟢 Phase 3: Nice to Have (Delight & Micro-Interactions)</span>
+      </div>
+      <ul class="roadmap-list">
+        <li><strong>Interactive Service Hover Vignettes:</strong> Reveal floating video preview clips on service hover.</li>
+        <li><strong>Magnetic CTA Button Physics:</strong> Connect the pre-built <code>Magnet.tsx</code> component to primary call-to-action buttons.</li>
+        <li><strong>Scroll-Spy Navigation:</strong> Dynamically highlight active sections in the top floating navbar as the user scrolls.</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <!-- Final Principles -->
+  <div class="no-break" style="margin-top: 14px;">
+    <h2>7. Core Design Principles for Praneeth Visuals</h2>
+    <div class="principles-grid">
+      <div class="principle-card">
+        <strong>1. Atelier Editorial Mood</strong>
+        Treat every viewport as a curated spread from an architectural or cinematography monograph with disciplined whitespace.
+      </div>
+      <div class="principle-card">
+        <strong>2. Design Token Integrity</strong>
+        Zero raw hex codes in JSX; all styling flows from centralized CSS theme variables across all 5 luxury themes.
+      </div>
+      <div class="principle-card">
+        <strong>3. Contrast & Accessibility</strong>
+        Maintain 4.5:1 minimum contrast across all interactive states, captions, and form inputs.
+      </div>
+      <div class="principle-card">
+        <strong>4. Work as Hero</strong>
+        Give cinematic films and stills full-bleed, uncompromised 4K showcase treatments with interactive lightboxes.
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

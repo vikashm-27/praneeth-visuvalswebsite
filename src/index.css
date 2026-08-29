@@ -8,10 +8,6 @@
   padding: 0;
 }
 
-html {
-  scroll-behavior: smooth;
-}
-
 /* Base / Atelier Theme (Default) */
 :root,
 [data-theme='atelier'] {
@@ -101,7 +97,7 @@ html {
 html, body, #root {
   background-color: var(--bg-base);
   color: var(--text-light);
-  font-family: 'Kanit', sans-serif;
+  font-family: 'Plus Jakarta Sans', sans-serif;
   overflow-x: hidden;
   transition: background-color 0.5s ease, color 0.5s ease;
 }
@@ -130,6 +126,11 @@ html, body, #root {
   border-color: var(--accent-border);
 }
 
+.theme-card-elevated {
+  background-color: var(--bg-card-elevated);
+  border-color: var(--accent-border);
+}
+
 .theme-card:hover {
   background-color: var(--bg-card-elevated);
 }
@@ -153,4 +154,11 @@ html, body, #root {
 .theme-btn {
   background: var(--btn-gradient);
   color: var(--btn-text);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow: 0 6px 24px var(--accent-glow);
 }
+
+.theme-glow {
+  box-shadow: 0 0 40px var(--accent-glow);
+}
+
