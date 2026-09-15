@@ -71,6 +71,7 @@ const Footer = () => {
 
       {/* Floating WhatsApp Quick Action */}
       <a
+        data-hud="whatsapp-btn"
         href="https://wa.me/919843412140?text=Hello!%20I%20would%20like%20to%20inquire%20about%20your%20photography%20and%20video%20production%20services."
         target="_blank"
         rel="noreferrer"

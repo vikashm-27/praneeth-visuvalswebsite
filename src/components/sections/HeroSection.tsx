@@ -33,6 +33,7 @@ const HeroSection = () => {
 
   return (
     <section
+      id="hero"
       ref={heroRef}
       className="min-h-screen relative flex items-center justify-center pt-28 sm:pt-32 pb-16 sm:pb-24 px-5 sm:px-8 md:px-12 overflow-hidden bg-[var(--bg-base)] transition-colors duration-500"
     >

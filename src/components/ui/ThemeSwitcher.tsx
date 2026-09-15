@@ -8,7 +8,7 @@ const ThemeSwitcher = () => {
   const [isOpen, setIsOpen] = useState(false)
 
   return (
-    <div className="fixed bottom-4 left-4 sm:bottom-6 sm:left-6 z-[130] flex flex-col items-start font-sans">
+    <div data-hud="theme-switcher" className="fixed bottom-4 left-4 sm:bottom-6 sm:left-6 z-[130] flex flex-col items-start font-sans">
       {/* Palette Selector Drawer */}
       <AnimatePresence>
         {isOpen && (

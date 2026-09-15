@@ -11,6 +11,7 @@ const navLinks = [
 ]
 
 const Navbar = () => {
+  const [visible, setVisible] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null)
@@ -19,9 +20,27 @@ const Navbar = () => {
   useEffect(() => {
     let ticking = false
 
+    const checkVisibility = () => {
+      const heroEl = document.getElementById('hero')
+      const isIntroActive = document.body.classList.contains('intro-active')
+
+      if (heroEl) {
+        // Appears right here at the Hero page once the 3D tunnel completes
+        const rect = heroEl.getBoundingClientRect()
+        const hasReachedHero = rect.top <= window.innerHeight * 0.85 && !isIntroActive
+        setVisible(hasReachedHero)
+        if (!hasReachedHero) {
+          setMobileMenuOpen(false)
+        }
+      } else {
+        setVisible(!isIntroActive)
+      }
+    }
+
     const handleScroll = () => {
       if (!ticking) {
         window.requestAnimationFrame(() => {
+          checkVisibility()
           const isScrolled = window.scrollY > 30
           setScrolled((prev) => (prev !== isScrolled ? isScrolled : prev))
 
@@ -44,27 +63,42 @@ const Navbar = () => {
       }
     }
 
+    // Instantly react to body class changes (when intro completes)
+    const observer = new MutationObserver(() => {
+      checkVisibility()
+    })
+    observer.observe(document.body, { attributes: true, attributeFilter: ['class'] })
+
+    checkVisibility()
     window.addEventListener('scroll', handleScroll, { passive: true })
-    return () => window.removeEventListener('scroll', handleScroll)
+    window.addEventListener('resize', checkVisibility)
+    return () => {
+      observer.disconnect()
+      window.removeEventListener('scroll', handleScroll)
+      window.removeEventListener('resize', checkVisibility)
+    }
   }, [])
 
   return (
     <>
-      <header
-        className={`fixed top-0 left-0 right-0 z-50 flex justify-center px-4 sm:px-6 transition-[padding] duration-300 pointer-events-none ${
-          scrolled ? 'pt-3' : 'pt-5 md:pt-7'
-        }`}
-      >
-        <motion.nav
-          initial={{ y: -30, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-          className={`pointer-events-auto w-full max-w-6xl flex items-center justify-between px-4 sm:px-6 py-2.5 sm:py-3 rounded-full transition-all duration-300 ${
-            scrolled
-              ? 'bg-[var(--bg-surface)]/90 backdrop-blur-2xl border border-[var(--accent-border)] shadow-[0_16px_40px_rgba(0,0,0,0.7)]'
-              : 'bg-[var(--bg-card)]/75 backdrop-blur-xl border border-[var(--accent-border)] shadow-[0_8px_30px_rgba(0,0,0,0.4)]'
-          }`}
-        >
+      <AnimatePresence>
+        {visible && (
+          <motion.header
+            initial={{ y: -80, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            exit={{ y: -80, opacity: 0 }}
+            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+            className={`fixed top-0 left-0 right-0 z-50 flex justify-center px-4 sm:px-6 transition-[padding] duration-300 pointer-events-none ${
+              scrolled ? 'pt-3' : 'pt-5 md:pt-7'
+            }`}
+          >
+            <nav
+              className={`pointer-events-auto w-full max-w-6xl flex items-center justify-between px-4 sm:px-6 py-2.5 sm:py-3 rounded-full transition-all duration-300 ${
+                scrolled
+                  ? 'bg-[var(--bg-surface)]/90 backdrop-blur-2xl border border-[var(--accent-border)] shadow-[0_16px_40px_rgba(0,0,0,0.7)]'
+                  : 'bg-[var(--bg-card)]/75 backdrop-blur-xl border border-[var(--accent-border)] shadow-[0_8px_30px_rgba(0,0,0,0.4)]'
+              }`}
+            >
           {/* Left Brand */}
           <a href="#" className="flex items-center gap-3 group">
             <div className="relative">
@@ -146,12 +180,14 @@ const Navbar = () => {
               {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
             </button>
           </div>
-        </motion.nav>
-      </header>
+        </nav>
+      </motion.header>
+    )}
+  </AnimatePresence>
 
       {/* Mobile Drawer */}
       <AnimatePresence>
-        {mobileMenuOpen && (
+        {visible && mobileMenuOpen && (
           <motion.div
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}

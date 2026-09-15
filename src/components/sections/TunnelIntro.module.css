@@ -1,0 +1,141 @@
+/* ============ SECTION 01 — tunnel opening ============ */
+
+.intro {
+  position: relative;
+  background: #fff;
+  width: 100%;
+  height: 100%;
+}
+
+.frame {
+  position: relative;
+  height: 100svh;
+  width: 100%;
+  background: #fff;
+  overflow: hidden;
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  font-size: 13vw;
+  line-height: 0.92;
+  letter-spacing: -0.04em;
+  color: var(--ink, #111);
+  user-select: none;
+  text-align: center;
+  z-index: 3;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* "Scroll to enter" — fades as soon as the journey starts */
+.hint {
+  position: absolute;
+  left: 50%;
+  bottom: 86px;
+  transform: translateX(-50%);
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--ink-3, #8a8a93);
+  animation: hintPulse 2.6s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 10;
+}
+@keyframes hintPulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+/* 01 ━━━━━━ 03 */
+.progress {
+  position: absolute;
+  left: 50%;
+  bottom: 40px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  color: var(--ink-3, #8a8a93);
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+  z-index: 10;
+}
+.stageNow {
+  color: var(--ink, #111);
+}
+.progLine {
+  display: block;
+  width: min(220px, 30vw);
+  height: 1.5px;
+  background: #e8e8ea;
+  border-radius: 2px;
+  overflow: hidden;
+}
+.progFill {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: var(--ink, #111);
+  transform: scaleX(0);
+  transform-origin: left center;
+  will-change: transform;
+}
+
+@media (max-width: 700px) {
+  .hint {
+    bottom: 76px;
+  }
+  .progress {
+    bottom: 34px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hint {
+    animation: none;
+  }
+  .progress {
+    display: none;
+  }
+}
